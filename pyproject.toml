@@ -1,0 +1,12 @@
+[build-system]
+requires=["setuptools>=61"]
+build-backend="setuptools.build_meta"
+[project]
+name="opsflow-ai"
+version="1.0.0"
+description="Process intelligence and automation ROI toolkit"
+requires-python=">=3.10"
+[project.scripts]
+opsflow="opsflow.cli:main"
+[tool.setuptools.packages.find]
+where=["src"]
