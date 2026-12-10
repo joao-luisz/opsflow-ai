@@ -5,3 +5,7 @@ def sample(): return Process("P",[Step("A",60,error_rate=.1,automation_candidate
 def test_cycle(): assert cycle_time_minutes(sample())==90
 def test_ranking(): assert automation_opportunities(sample())[0]["step"]=="A"
 def test_roi(): assert roi(sample(),8000)["payback_months"]>0
+from opsflow.bpmn import to_bpmn
+from opsflow.agent import next_question, score_readiness
+def test_bpmn(): assert "bpmn:task" in to_bpmn(sample())
+def test_agent(): assert next_question(0) and score_readiness(sample())["score"]==75
