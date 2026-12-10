@@ -1,0 +1,8 @@
+{"name":"Order to Cash (example)","volume_per_month":1200,"hourly_cost_brl":45,"implementation_cost_brl":15000,
+"steps":[
+ {"name":"Receive order on WhatsApp","minutes":6,"kind":"manual","error_rate":0.08,"automation_candidate":true},
+ {"name":"Type order into spreadsheet","minutes":8,"kind":"manual","error_rate":0.12,"automation_candidate":true},
+ {"name":"Check stock","minutes":5,"kind":"manual","error_rate":0.05,"automation_candidate":true},
+ {"name":"Kitchen preparation","minutes":18,"kind":"manual","error_rate":0.03},
+ {"name":"Delivery dispatch","minutes":7,"kind":"manual","error_rate":0.06,"automation_candidate":true},
+ {"name":"Cash closing","minutes":10,"kind":"manual","error_rate":0.04,"automation_candidate":true}]}
