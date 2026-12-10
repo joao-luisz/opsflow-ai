@@ -9,3 +9,7 @@ from opsflow.bpmn import to_bpmn
 from opsflow.agent import next_question, score_readiness
 def test_bpmn(): assert "bpmn:task" in to_bpmn(sample())
 def test_agent(): assert next_question(0) and score_readiness(sample())["score"]==75
+from opsflow.api import analyze
+def test_api():
+    r=analyze({"name":"X","volume_per_month":10,"hourly_cost_brl":50,"steps":[{"name":"A","minutes":60,"automation_candidate":True}]})
+    assert r["cycle_time_minutes"]==60
